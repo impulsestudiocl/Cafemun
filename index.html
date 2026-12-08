@@ -227,18 +227,6 @@ p{margin:0 0 .8em}
 .naipe__cara b{font:700 clamp(.85rem,2.6vw,1.1rem)/1.05 var(--f-tit);color:var(--tinta)}
 .lectura{font-size:.95rem;line-height:1.4;color:#e4ecdf;min-height:3em;max-width:190px}
 .lectura button{background:none;border:0;padding:0;color:#f2c26b;text-decoration:underline;cursor:pointer;font:700 .95rem var(--f-txt)}
-.alq-wrap{display:grid;justify-items:center;gap:1rem}
-.alq{position:relative;width:min(340px,86vw);aspect-ratio:1}
-.alq svg{position:absolute;inset:0;width:100%;height:100%}
-.punto{position:absolute;left:var(--x);top:var(--y);translate:-50% -50%;width:17%;aspect-ratio:1;border-radius:50%;border:0;padding:0;cursor:pointer;background:transparent;display:grid;place-items:center}
-.punto::before{content:"";width:28%;aspect-ratio:1;border-radius:50%;background:#d6a646;opacity:.7}
-.punto.j1::before,.punto.j2::before{width:86%;opacity:1;box-shadow:inset 0 -4px 0 rgba(0,0,0,.3),inset 0 3px 0 rgba(255,255,255,.35),0 6px 10px rgba(0,0,0,.5);transition:width .25s var(--ease)}
-.punto.j1::before{background:radial-gradient(circle at 40% 35%,#ffe7a6,#d6a646 60%,#9c7322)}
-.punto.j2::before{background:radial-gradient(circle at 40% 35%,#d0606e,#7d2633 60%,#4a1119)}
-.punto.sel::before{outline:3px solid #fff3c4;outline-offset:3px}
-.punto.libre::after{content:"";position:absolute;inset:18%;border-radius:50%;border:2px dashed #f2c26b;animation:latido 2s infinite}
-.alq-estado{font:700 1.1rem var(--f-ui);color:#f6e2b6;min-height:1.6em;text-align:center}
-.alq-marcador{font:500 .95rem var(--f-ui);color:#cfdcc9}
 
 /* Saberes */
 .sec-saberes{background:radial-gradient(70% 60% at 15% 100%,rgba(125,38,51,.18),transparent 70%),var(--roble)}
@@ -619,7 +607,7 @@ dialog.panel[open]{animation:abre .45s var(--ease)}
     <button class="zona" data-zona="barra" style="--x:12.5%;--y:52%"><span class="anillo"></span><span class="placa">La barra<small>Bebestibles y pociones</small></span></button>
     <button class="zona" data-zona="vitrina" style="--x:36.5%;--y:42%"><span class="anillo"></span><span class="placa">La vitrina<small>Dulces del horno</small></span></button>
     <button class="zona" data-zona="cocina" style="--x:67.5%;--y:40%"><span class="anillo"></span><span class="placa">La cocina<small>Salados del fogón</small></span></button>
-    <button class="zona" data-zona="juegos" style="--x:85%;--y:60%"><span class="anillo"></span><span class="placa">Mesa de juegos<small>Dado, tarot y alquerque</small></span></button>
+    <button class="zona" data-zona="juegos" style="--x:85%;--y:60%"><span class="anillo"></span><span class="placa">Mesa de juegos<small>Dado y tarot</small></span></button>
     <button class="zona" data-zona="tablon" style="--x:92%;--y:12%"><span class="anillo"></span><span class="placa">El tablón<small>Pregones y visita</small></span></button>
   </div>
 </section>
@@ -667,11 +655,10 @@ dialog.panel[open]{animation:abre .45s var(--ease)}
 <section class="sec sec-juegos" id="juegos" aria-labelledby="juegosT">
   <div class="sec__in">
     <h2 class="titulo" id="juegosT">Juegos de la posada</h2>
-    <p class="bajada">Mientras esperas tu pedido, la mesa está servida para jugar. Tres juegos, cada uno con su historia.</p>
+    <p class="bajada">Mientras esperas tu pedido, la mesa está servida para jugar. Dos juegos, cada uno con su historia.</p>
     <div class="pestanas" role="tablist" aria-label="Juegos">
       <button role="tab" aria-selected="true" data-tab="dado" id="t-dado">Dado del destino</button>
       <button role="tab" aria-selected="false" data-tab="tarot" id="t-tarot">Tarot de la posada</button>
-      <button role="tab" aria-selected="false" data-tab="alquerque" id="t-alquerque">Alquerque de tres</button>
     </div>
 
     <div class="juego" id="j-dado" role="tabpanel" aria-labelledby="t-dado">
@@ -698,22 +685,6 @@ dialog.panel[open]{animation:abre .45s var(--ease)}
       <div class="tapete">
         <div class="mesa-tarot" id="mesaTarot"></div>
         <p class="centrado"><button class="btn btn--linea" type="button" id="barajar">Barajar de nuevo</button></p>
-      </div>
-    </div>
-
-    <div class="juego" id="j-alquerque" role="tabpanel" aria-labelledby="t-alquerque" hidden>
-      <div class="juego__nota">
-        <h3>Desafía al posadero</h3>
-        <p>Cada uno tiene tres fichas. Primero se colocan por turnos; después se mueven por las líneas a un punto vecino libre. Gana quien ponga sus tres fichas en línea.</p>
-        <p class="hist">El alquerque de tres aparece en el Libro de los juegos que mandó hacer Alfonso X el Sabio en Toledo, en 1283, junto al ajedrez, los dados y las tablas.</p>
-      </div>
-      <div class="tapete alq-wrap">
-        <p class="alq-estado" id="alqEstado" aria-live="polite">Coloca tu primera ficha dorada</p>
-        <div class="alq" id="alq">
-          <svg viewBox="0 0 300 300" aria-hidden="true"><g stroke="#d6a646" stroke-width="4" fill="none" opacity=".8"><rect x="50" y="50" width="200" height="200"/><path d="M150 50v200M50 150h200M50 50l200 200M250 50L50 250"/></g></svg>
-        </div>
-        <p class="alq-marcador" id="alqMarcador">Tú 0, posadero 0</p>
-        <button class="btn btn--linea btn--chico" type="button" id="alqNueva">Nueva partida</button>
       </div>
     </div>
   </div>
@@ -1040,62 +1011,6 @@ function voltear(i){
     if(tirada.every(x=>x.v)) logro('Leíste las cartas'); }, reduce?0:500);
 }
 
-/* ---------- Alquerque de tres ---------- */
-const ADY=[[1,3,4],[0,2,4],[1,5,4],[0,6,4],[0,1,2,3,5,6,7,8],[2,8,4],[3,7,4],[6,8,4],[7,5,4]];
-const LIN=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
-const XY=[16.67,50,83.33];
-let A, marcador={j:0,p:0};
-const gana=(b,p)=>LIN.some(l=>l.every(i=>b[i]===p));
-const fichas=(b,p)=>b.filter(x=>x===p).length;
-function jugadas(b,p){ const m=[];
-  if(fichas(b,p)<3){ b.forEach((x,i)=>{ if(!x) m.push([-1,i]) }); }
-  else b.forEach((x,i)=>{ if(x===p) ADY[i].forEach(j=>{ if(!b[j]) m.push([i,j]) }) });
-  return m; }
-const aplicar=(b,[de,a],p)=>{ const n=b.slice(); if(de>=0) n[de]=0; n[a]=p; return n; };
-function minimax(b,p,prof){
-  if(gana(b,2)) return 10+prof; if(gana(b,1)) return -10-prof; if(!prof) return 0;
-  const ms=jugadas(b,p); if(!ms.length) return 0;
-  let mejor=p===2?-99:99;
-  for(const m of ms){ const v=minimax(aplicar(b,m,p),p===2?1:2,prof-1); mejor=p===2?Math.max(mejor,v):Math.min(mejor,v); }
-  return mejor; }
-function nuevaPartida(){ A={b:Array(9).fill(0),turno:1,sel:-1,fin:false,plies:0}; pintarAlq('Coloca tu primera ficha dorada'); }
-function pintarAlq(msg){
-  const b=A.b, fase=fichas(b,1)<3, libres=A.turno===1&&!A.fin?(fase?b.map((x,i)=>!x?i:-1):(A.sel>=0?ADY[A.sel].filter(j=>!b[j]):[])):[];
-  $('#alq').querySelectorAll('.punto').forEach(n=>n.remove());
-  b.forEach((x,i)=>{ const btn=document.createElement('button'); btn.type='button'; btn.className='punto'+(x?' j'+x:'')+(A.sel===i?' sel':'')+(libres.includes(i)?' libre':'');
-    btn.style.setProperty('--x',XY[i%3]+'%'); btn.style.setProperty('--y',XY[Math.floor(i/3)]+'%'); btn.dataset.p=i;
-    btn.setAttribute('aria-label',`Punto ${i+1}: ${x===1?'tu ficha':x===2?'ficha del posadero':'libre'}`); $('#alq').appendChild(btn); });
-  if(msg) $('#alqEstado').textContent=msg;
-  $('#alqMarcador').textContent=`Tú ${marcador.j}, posadero ${marcador.p}`;
-}
-function cerrar(ganador){ A.fin=true;
-  if(ganador===1){ marcador.j++; pintarAlq('¡Ganaste! El posadero pide la revancha.'); logro('Venciste al posadero'); }
-  else if(ganador===2){ marcador.p++; pintarAlq('Ganó el posadero. ¿Otra partida?'); }
-  else pintarAlq('Tablas: nadie logró la línea.'); }
-function turnoPosadero(){
-  pintarAlq('El posadero piensa…');
-  setTimeout(()=>{ const ms=jugadas(A.b,2); if(!ms.length){ A.turno=1; return pintarAlq('El posadero no puede moverse. Te toca.'); }
-    let m; if(Math.random()<.2) m=azar(ms);
-    else { let mejor=-99, opciones=[]; for(const x of ms){ const v=minimax(aplicar(A.b,x,2),1,4); if(v>mejor){mejor=v;opciones=[x]} else if(v===mejor) opciones.push(x); } m=azar(opciones); }
-    A.b=aplicar(A.b,m,2); A.plies++;
-    if(gana(A.b,2)) return cerrar(2);
-    if(A.plies>=40) return cerrar(0);
-    A.turno=1;
-    if(!jugadas(A.b,1).length){ A.turno=2; return turnoPosadero(); }
-    pintarAlq(fichas(A.b,1)<3?`Coloca tu ficha (te quedan ${3-fichas(A.b,1)})`:'Toca una de tus fichas y muévela por una línea'); }, reduce?50:550);
-}
-function tocarPunto(i){
-  if(A.fin||A.turno!==1) return; marcar('juegos');
-  const b=A.b;
-  if(fichas(b,1)<3){ if(b[i]) return; A.b=aplicar(b,[-1,i],1); }
-  else if(b[i]===1){ A.sel=A.sel===i?-1:i; return pintarAlq(A.sel>=0?'Ahora toca un punto vecino libre':'Toca una de tus fichas'); }
-  else if(A.sel>=0&&!b[i]&&ADY[A.sel].includes(i)){ A.b=aplicar(b,[A.sel,i],1); A.sel=-1; }
-  else return;
-  A.plies++;
-  if(gana(A.b,1)) return cerrar(1);
-  A.turno=2; turnoPosadero();
-}
-
 /* ---------- Horario y pregones ---------- */
 const ahora=new Date(new Date().toLocaleString('en-US',{timeZone:'America/Santiago'}));
 const dia=ahora.getDay(), hora=ahora.getHours()+ahora.getMinutes()/60, abierto=dia!==1&&hora>=11&&hora<21;
@@ -1105,12 +1020,12 @@ $('#horario').innerHTML=[['Martes',2],['Miércoles',3],['Jueves',4],['Viernes',5
 const hoyISO=`${ahora.getFullYear()}-${String(ahora.getMonth()+1).padStart(2,'0')}-${String(ahora.getDate()).padStart(2,'0')}`;
 $$('[data-hasta]').forEach(p=>{ if(hoyISO>p.dataset.hasta) p.remove(); });
 
-function verJuego(j){ $$('.pestanas button').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===j)); ['dado','tarot','alquerque'].forEach(x=>$('#j-'+x).hidden=x!==j);
-  if(j==='tarot'&&!tirada.length) barajar(); if(j==='alquerque'&&!A) nuevaPartida(); }
+function verJuego(j){ $$('.pestanas button').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===j)); ['dado','tarot'].forEach(x=>$('#j-'+x).hidden=x!==j);
+  if(j==='tarot'&&!tirada.length) barajar(); }
 
 /* ---------- Clics ---------- */
 document.addEventListener('click',e=>{
-  const t=e.target.closest('[data-zona],[data-cap],[data-ver],[data-add],[data-menos],[data-cerrar-capa],[data-metamorfo],[data-naipe],[data-tab],[data-juego],[data-ir],[data-p],#tirar,#cerrar,#barajar,#alqNueva,#verCuenta,#cuentaBtn,#vaciar');
+  const t=e.target.closest('[data-zona],[data-cap],[data-ver],[data-add],[data-menos],[data-cerrar-capa],[data-metamorfo],[data-naipe],[data-tab],[data-juego],[data-ir],#tirar,#cerrar,#barajar,#verCuenta,#cuentaBtn,#vaciar');
   if(!t) return;
   const ds=t.dataset;
   if(ds.zona){ const z=ds.zona; if(z==='juegos'){ marcar(z); ir('juegos'); } else if(z==='tablon'){ marcar(z); ir('pregones'); } else abrirCodice({barra:'bebestibles',vitrina:'dulces',cocina:'salados'}[z]); }
@@ -1124,11 +1039,9 @@ document.addEventListener('click',e=>{
   else if(ds.tab) verJuego(ds.tab);
   else if(ds.juego){ e.preventDefault(); verJuego(ds.juego); ir('juegos'); }
   else if(ds.ir) ir(ds.ir);
-  else if(ds.p) tocarPunto(+ds.p);
   else if(t.id==='tirar') tirar();
   else if(t.id==='cerrar') codice.close();
   else if(t.id==='barajar') barajar();
-  else if(t.id==='alqNueva') nuevaPartida();
   else if(t.id==='verCuenta') verCuenta();
   else if(t.id==='cuentaBtn'){ abrirCodice(capActual||'bebestibles'); verCuenta(); }
   else if(t.id==='vaciar'){ cuenta={}; guardarCuenta(); pintarCuenta(); }
