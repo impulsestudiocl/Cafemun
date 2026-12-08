@@ -1,0 +1,891 @@
+<!DOCTYPE html>
+<html lang="es-CL" data-theme="dia">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Café Mun, cafetería medieval y juegos de mesa en Ñuñoa</title>
+<meta name="description" content="Café de especialidad, pociones del alquimista y juegos de mesa en una posada medieval en Ñuñoa. Leopoldo Urrutia 1840. Martes a domingo de 11:00 a 21:00.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#F1E6CF" id="metaTheme">
+<link rel="icon" href="img/logo.webp" type="image/webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,500;0,700;1,400;1,500&family=Grenze+Gotisch:wght@500;600;700;800&display=swap" rel="stylesheet">
+<script>
+  // Tema guardado antes de pintar, para que no parpadee
+  try { const t = localStorage.getItem('mun-tema'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+</script>
+<style>
+:root {
+  --bg: #F1E6CF;
+  --bg-2: #E7D8B8;
+  --folio: #F6EDDA;
+  --ink: #2B2018;
+  --ink-soft: #5E4C3C;
+  --lapis: #1F3A6E;
+  --lapis-deep: #172C55;
+  --rubric: #A3271D;
+  --gold: #A97C25;
+  --gold-bright: #D9AE4F;
+  --forest: #2F4A35;
+  --rule: rgba(43, 32, 24, .2);
+  --shadow-food: 0 18px 22px rgba(60, 38, 18, .28);
+  --map-filter: sepia(.45) saturate(.8) contrast(.95);
+  --f-display: "Grenze Gotisch", "Palatino Linotype", Georgia, serif;
+  --f-text: "Alegreya", "Palatino Linotype", Georgia, serif;
+  --ease: cubic-bezier(.2, .7, .2, 1);
+  color-scheme: light;
+}
+[data-theme="vela"] {
+  --bg: #17110D;
+  --bg-2: #211812;
+  --folio: #1E1611;
+  --ink: #ECDDC3;
+  --ink-soft: #BCA98D;
+  --lapis: #93AAE0;
+  --lapis-deep: #101B33;
+  --rubric: #E46F59;
+  --gold: #D6A646;
+  --gold-bright: #F0C766;
+  --forest: #A3C095;
+  --rule: rgba(236, 221, 195, .16);
+  --shadow-food: 0 18px 26px rgba(0, 0, 0, .55);
+  --map-filter: invert(.88) hue-rotate(180deg) sepia(.35) saturate(.6) brightness(.9);
+  color-scheme: dark;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 5.5rem; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 400 1.0625rem/1.65 var(--f-text);
+  font-variant-numeric: oldstyle-nums proportional-nums;
+  overflow-x: hidden;
+}
+/* Grano de vitela, muy sutil */
+body::before {
+  content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 0; opacity: .5;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .25 0 0 0 0 .15 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+[data-theme="vela"] body::before { opacity: .35; mix-blend-mode: screen; }
+main, header, footer, .aviso { position: relative; z-index: 1; }
+img { max-width: 100%; display: block; }
+a { color: var(--lapis); text-underline-offset: .18em; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; border-radius: 2px; }
+h1, h2, h3, h4 { font-family: var(--f-display); font-weight: 700; line-height: 1.05; margin: 0; letter-spacing: .005em; }
+p { margin: 0 0 1em; }
+.wrap { width: min(1180px, 100% - 2.5rem); margin-inline: auto; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* Botones */
+.btn {
+  --b: var(--lapis);
+  display: inline-flex; align-items: center; justify-content: center; gap: .55rem;
+  min-height: 48px; padding: .7rem 1.35rem;
+  font: 500 1.0625rem/1 var(--f-text);
+  color: var(--bg); background: var(--b);
+  border: 1px solid var(--b); border-radius: 3px;
+  text-decoration: none; cursor: pointer;
+  transition: background-color .2s, color .2s, transform .2s var(--ease);
+}
+.btn:hover { transform: translateY(-1px); }
+.btn:active { transform: translateY(1px); }
+.btn--ghost { background: transparent; color: var(--ink); --b: var(--rule); border-color: var(--ink-soft); }
+.btn--ghost:hover { background: var(--bg-2); }
+.btn svg { width: 1.15em; height: 1.15em; flex: none; }
+
+/* Aviso de propuesta */
+.aviso {
+  background: var(--ink); color: var(--bg);
+  font-size: .875rem; line-height: 1.4; text-align: center;
+  padding: .55rem 2.75rem .55rem 1rem;
+}
+.aviso button {
+  position: absolute; right: .35rem; top: 50%; translate: 0 -50%;
+  width: 40px; height: 40px; background: none; border: 0; color: inherit; font-size: 1.35rem; cursor: pointer;
+}
+
+/* Cabecera */
+.top {
+  position: sticky; top: 0; z-index: 40;
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--rule);
+}
+.top__in { display: flex; align-items: center; gap: 1rem; min-height: 66px; }
+.marca { display: flex; align-items: center; gap: .6rem; text-decoration: none; color: var(--ink); margin-right: auto; }
+.marca img { width: 40px; height: auto; }
+.marca span { font: 700 1.45rem/1 var(--f-display); }
+.nav { display: none; gap: 1.6rem; }
+.nav a { color: var(--ink); text-decoration: none; font-weight: 500; padding: .4rem 0; border-bottom: 1px solid transparent; }
+.nav a:hover { border-color: var(--gold); }
+.tema {
+  display: inline-flex; align-items: center; gap: .45rem;
+  min-height: 44px; padding: .35rem .8rem;
+  background: none; color: var(--ink); border: 1px solid var(--rule); border-radius: 999px;
+  font: 500 .95rem/1 var(--f-text); cursor: pointer;
+}
+.tema:hover { background: var(--bg-2); }
+.tema svg { width: 20px; height: 20px; }
+.tema .llama { transform-origin: 12px 14px; }
+[data-theme="dia"] .tema .llama { opacity: 0; }
+.top .btn { display: none; min-height: 44px; padding: .55rem 1rem; }
+@media (min-width: 900px) {
+  .nav { display: flex; }
+  .top .btn { display: inline-flex; }
+}
+
+/* ===== Portada ===== */
+.portada { padding: clamp(2.25rem, 6vw, 5rem) 0 clamp(3rem, 7vw, 6rem); }
+.portada__grid { display: grid; gap: 1.25rem; align-items: center; }
+.portada__cab .titulo { margin-bottom: 0; }
+@media (max-width: 899px) { .mesa { max-width: 400px; aspect-ratio: 1 / .7; margin-block: .25rem; } }
+@media (min-width: 900px) {
+  .portada__grid { grid-template-columns: 1.05fr 1fr; grid-template-areas: "cab mesa" "cuerpo mesa"; column-gap: 3rem; row-gap: 1.5rem; align-items: end; }
+  .portada__cab { grid-area: cab; }
+  .portada__cuerpo { grid-area: cuerpo; align-self: start; }
+  .mesa { grid-area: mesa; align-self: center; max-width: 660px; }
+  .capitular { width: 10.5rem; }
+  .titulo h1 { font-size: 7.6rem; }
+}
+
+.titulo { display: flex; align-items: flex-start; gap: clamp(.6rem, 2vw, 1.1rem); margin-bottom: 1.4rem; }
+.capitular { flex: none; width: clamp(5.5rem, 17vw, 8.75rem); aspect-ratio: 1; }
+.capitular .marco { stroke-dasharray: 520; stroke-dashoffset: 0; }
+.capitular .letra { font-family: var(--f-display); font-weight: 800; }
+.titulo h1 {
+  font-size: clamp(3.4rem, 11vw, 6.6rem);
+  line-height: .86; padding-top: .12em;
+}
+.titulo h1 small { display: block; font: 500 italic clamp(1.15rem, 2.6vw, 1.5rem)/1.25 var(--f-text); margin-top: .7rem; color: var(--ink-soft); }
+.portada__texto { max-width: 34rem; font-size: 1.1875rem; }
+.portada__acciones { display: flex; flex-wrap: wrap; gap: .75rem; margin: 1.6rem 0 1.4rem; }
+.estado { display: flex; flex-wrap: wrap; gap: .4rem 1.4rem; font-size: .975rem; color: var(--ink-soft); }
+.estado b { color: var(--ink); font-weight: 500; }
+.punto { display: inline-block; width: .55rem; height: .55rem; border-radius: 50%; background: var(--forest); margin-right: .45rem; vertical-align: .08em; }
+.punto.cerrado { background: var(--rubric); }
+
+/* Mesa con las bebidas */
+.mesa { position: relative; aspect-ratio: 1 / .92; max-width: 560px; margin-inline: auto; width: 100%; }
+.mesa::before { /* luz de vela sobre la mesa */
+  content: ""; position: absolute; inset: 8% 4% 0;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--gold-bright) 40%, transparent), transparent 75%);
+  filter: blur(6px);
+}
+.mesa::after { /* canto de la mesa */
+  content: ""; position: absolute; left: 6%; right: 6%; bottom: 7%; height: 9%;
+  background: radial-gradient(50% 50% at 50% 50%, rgba(40, 24, 10, .28), transparent 70%);
+}
+.mesa img { position: absolute; bottom: 10%; height: auto; filter: drop-shadow(var(--shadow-food)); z-index: 1; }
+.mesa .b1 { left: 13%; width: 22%; }
+.mesa .b2 { left: 38%; width: 26%; bottom: 11%; z-index: 2; }
+.mesa .b3 { right: 2%; width: 32%; }
+.vela { position: absolute; left: 1%; bottom: 9%; width: 11%; z-index: 0; }
+.vela .fl { transform-origin: 50% 90%; animation: titila 2.8s ease-in-out infinite; }
+@keyframes titila { 0%,100% { transform: scale(1, 1) rotate(0); } 30% { transform: scale(.94, 1.06) rotate(-2deg); } 60% { transform: scale(1.04, .95) rotate(1.5deg); } }
+
+/* Secuencia de entrada (única animación automática de la página) */
+.js .capitular .marco { stroke-dashoffset: 520; animation: dibuja 1.1s var(--ease) .15s forwards; }
+.js .capitular .letra, .js .capitular .hojas { opacity: 0; animation: aparece .5s ease 1s forwards; }
+.js .titulo h1, .js .portada__texto, .js .portada__acciones, .js .estado { opacity: 0; animation: aparece .6s ease forwards; }
+.js .titulo h1 { animation-delay: .55s; }
+.js .portada__texto { animation-delay: .8s; }
+.js .portada__acciones, .js .estado { animation-delay: .95s; }
+.js .mesa img { opacity: 0; transform: translateY(-34px); animation: posa .75s var(--ease) forwards; }
+.js .mesa .b1 { animation-delay: 1.05s; }
+.js .mesa .b2 { animation-delay: 1.25s; }
+.js .mesa .b3 { animation-delay: 1.45s; }
+@keyframes dibuja { to { stroke-dashoffset: 0; } }
+@keyframes aparece { to { opacity: 1; } }
+@keyframes posa { 70% { transform: translateY(3px); } to { opacity: 1; transform: none; } }
+
+/* ===== Posada (intro) ===== */
+.posada { padding: clamp(3rem, 7vw, 5.5rem) 0; border-top: 1px solid var(--rule); }
+.posada__grid { display: grid; gap: 2rem; }
+@media (min-width: 900px) { .posada__grid { grid-template-columns: 1fr 1.2fr; gap: 4rem; align-items: start; } }
+.posada h2 { font-size: clamp(2.2rem, 5vw, 3.3rem); }
+.posada__texto { font-size: 1.125rem; max-width: 38rem; }
+.posada__texto p:first-child::first-letter {
+  float: left; font: 800 3.6em/.8 var(--f-display); color: var(--rubric);
+  margin: .08em .1em 0 0;
+}
+.costumbres { list-style: none; padding: 0; margin: 1.5rem 0 0; display: grid; gap: 1.1rem; }
+.costumbres li { display: grid; grid-template-columns: 2.2rem 1fr; gap: .8rem; align-items: start; }
+.costumbres svg { width: 2.2rem; height: 2.2rem; color: var(--gold); }
+.costumbres b { display: block; font-weight: 700; }
+
+/* ===== Carta ===== */
+.carta { padding: clamp(3rem, 7vw, 5.5rem) 0 clamp(3rem, 6vw, 5rem); background: var(--bg-2); border-block: 1px solid var(--rule); }
+.carta__cab { display: grid; gap: .6rem; margin-bottom: 1.75rem; }
+.carta__cab h2 { font-size: clamp(2.4rem, 6vw, 3.8rem); }
+.carta__cab p { max-width: 40rem; color: var(--ink-soft); margin: 0; }
+.leyenda { display: flex; flex-wrap: wrap; gap: .4rem 1.25rem; font-size: .95rem; color: var(--ink-soft); margin-top: .35rem; }
+.leyenda span { display: inline-flex; align-items: center; gap: .35rem; }
+.ic { width: 1.05em; height: 1.05em; flex: none; vertical-align: -.12em; }
+.ic-frio { color: #3D7BB8; }
+.ic-cal { color: #C4521F; }
+.ic-veg { color: #4F8A3A; }
+[data-theme="vela"] .ic-frio { color: #8EC0EE; }
+[data-theme="vela"] .ic-cal { color: #F08A52; }
+[data-theme="vela"] .ic-veg { color: #9CCB80; }
+
+.cintas {
+  position: sticky; top: 66px; z-index: 30;
+  display: flex; gap: .35rem; padding: .6rem 0 0;
+  background: var(--bg-2);
+  border-bottom: 2px solid var(--gold);
+}
+.cinta {
+  position: relative; flex: 1 1 0; min-height: 52px;
+  background: transparent; border: 1px solid transparent; border-bottom: 0; border-radius: 4px 4px 0 0;
+  font: 700 clamp(1.15rem, 3.6vw, 1.5rem)/1 var(--f-display); color: var(--ink-soft);
+  cursor: pointer; padding: .55rem .5rem .65rem;
+  transition: color .2s, background-color .2s;
+}
+.cinta:hover { color: var(--ink); }
+.cinta[aria-selected="true"] { color: var(--bg); background: var(--lapis); border-color: var(--lapis); }
+[data-theme="vela"] .cinta[aria-selected="true"] { color: #17110D; }
+@media (min-width: 700px) { .cinta { flex: 0 0 auto; padding-inline: 1.6rem; } }
+.indice {
+  display: flex; gap: .5rem; overflow-x: auto; scrollbar-width: none;
+  padding: .85rem 0 .3rem; margin-bottom: 1rem;
+}
+.indice::-webkit-scrollbar { display: none; }
+.indice a {
+  flex: none; font-size: .95rem; color: var(--ink); text-decoration: none;
+  padding: .45rem .85rem; border: 1px solid var(--rule); border-radius: 999px; background: var(--folio);
+}
+.indice a:hover { border-color: var(--gold); }
+
+.folio {
+  perspective: 1600px;
+}
+.hoja {
+  background: var(--folio);
+  border: 1px solid var(--rule);
+  border-radius: 2px;
+  padding: clamp(1.4rem, 4vw, 3.25rem) clamp(1.1rem, 4.5vw, 3.75rem);
+  box-shadow: 0 1px 0 var(--rule), 0 24px 40px -28px rgba(50, 30, 10, .4);
+  transform-origin: left center;
+}
+.hoja.gira { animation: gira .55s var(--ease); }
+@keyframes gira { from { transform: rotateY(-14deg) translateX(-10px); opacity: 0; } to { transform: none; opacity: 1; } }
+
+.seccion { padding-block: 1.5rem 2rem; }
+.seccion + .seccion { border-top: 1px solid var(--rule); }
+.seccion__cab { display: flex; align-items: baseline; gap: .7rem; margin-bottom: 1.25rem; }
+.seccion__cab h3 { font-size: clamp(1.8rem, 4.5vw, 2.55rem); }
+.seccion__cab .fleuron { color: var(--rubric); font-size: 1.6rem; line-height: 1; transform: translateY(.1em); }
+.seccion__nota { color: var(--ink-soft); font-style: italic; margin: -.5rem 0 1.25rem; max-width: 46rem; }
+
+/* Lista simple con puntos guía */
+.lista { list-style: none; margin: 0; padding: 0; display: grid; gap: .25rem 3.5rem; }
+@media (min-width: 760px) { .lista { grid-template-columns: 1fr 1fr; } }
+.lista li { padding: .45rem 0; break-inside: avoid; }
+.linea { display: flex; align-items: baseline; gap: .5rem; }
+.linea .n { font-weight: 500; font-size: 1.1rem; }
+.linea .guia { flex: 1; border-bottom: 2px dotted color-mix(in srgb, var(--ink) 30%, transparent); transform: translateY(-.28em); min-width: 1.5rem; }
+.precio { font-variant-numeric: lining-nums tabular-nums; font-weight: 500; white-space: nowrap; }
+.lista .d { display: block; color: var(--ink-soft); font-size: .975rem; line-height: 1.45; margin-top: .15rem; max-width: 30rem; }
+
+/* Platos con foto */
+.platos { display: grid; gap: 1.75rem 3rem; }
+@media (min-width: 760px) { .platos { grid-template-columns: 1fr 1fr; } }
+.plato { display: grid; grid-template-columns: 7.25rem 1fr; gap: 1rem; align-items: start; }
+.plato__foto { position: relative; aspect-ratio: 1; display: grid; place-items: center; }
+.plato__foto img { max-height: 100%; width: auto; max-width: 100%; object-fit: contain; filter: drop-shadow(0 10px 10px rgba(50, 30, 10, .28)); }
+[data-theme="vela"] .plato__foto img { filter: drop-shadow(0 10px 14px rgba(0, 0, 0, .6)); }
+@media (min-width: 760px) { .plato { grid-template-columns: 9rem 1fr; } }
+.plato h4 { font-size: 1.55rem; line-height: 1.05; display: inline; }
+.plato .marcas { display: inline-flex; gap: .3rem; margin-left: .35rem; vertical-align: .1em; }
+.plato .precio { display: block; color: var(--rubric); margin: .25rem 0 .35rem; font-size: 1.05rem; }
+.plato .relato { font-style: italic; color: var(--ink-soft); font-size: .985rem; line-height: 1.5; margin: 0 0 .35rem; }
+.plato .ing { font-size: .985rem; line-height: 1.5; margin: 0; }
+.nuevo { display: inline-block; font: 500 .8rem/1 var(--f-text); color: var(--rubric); border: 1px solid currentColor; padding: .2rem .45rem; border-radius: 2px; margin-left: .45rem; vertical-align: .2em; }
+
+/* Plato destacado ancho (pociones / cajita) */
+.destacado { display: grid; gap: 1.25rem; align-items: center; margin-bottom: 2rem; }
+@media (min-width: 760px) { .destacado { grid-template-columns: 1.1fr 1fr; gap: 2.5rem; } }
+.destacado__fotos { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; }
+.destacado__fotos.una { grid-template-columns: 1fr; }
+.destacado__fotos img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 2px; }
+.destacado__fotos.una img { aspect-ratio: auto; object-fit: contain; filter: drop-shadow(var(--shadow-food)); }
+.destacado h4 { font-size: clamp(1.8rem, 4vw, 2.3rem); }
+.destacado .precio { display: block; color: var(--rubric); font-size: 1.15rem; margin: .3rem 0 .6rem; }
+.opciones { list-style: none; padding: 0; margin: .9rem 0 0; display: grid; gap: .75rem; }
+.opciones b { font-family: var(--f-display); font-size: 1.3rem; font-weight: 700; }
+
+/* ===== Oráculo ===== */
+.oraculo {
+  padding: clamp(3.5rem, 8vw, 6rem) 0;
+  background: var(--lapis-deep);
+  color: #F1E6CF;
+  position: relative; overflow: hidden;
+}
+[data-theme="vela"] .oraculo { background: #0E1628; }
+.oraculo::before { /* estrellas tenues, como un cielo pintado en un libro de horas */
+  content: ""; position: absolute; inset: 0; opacity: .5;
+  background-image: radial-gradient(1.5px 1.5px at 12% 22%, #D9AE4F, transparent), radial-gradient(1px 1px at 33% 72%, #D9AE4F, transparent), radial-gradient(1.5px 1.5px at 62% 18%, #D9AE4F, transparent), radial-gradient(1px 1px at 82% 64%, #D9AE4F, transparent), radial-gradient(1.5px 1.5px at 92% 30%, #D9AE4F, transparent), radial-gradient(1px 1px at 48% 46%, #D9AE4F, transparent);
+}
+.oraculo__grid { position: relative; display: grid; gap: 2.5rem; align-items: center; }
+@media (min-width: 900px) { .oraculo__grid { grid-template-columns: 1fr 1.1fr; gap: 4rem; } }
+.oraculo h2 { font-size: clamp(2.3rem, 5.5vw, 3.5rem); color: #F0C766; }
+.oraculo p { max-width: 32rem; font-size: 1.125rem; color: #E3D6BC; }
+.oraculo .btn { --b: #D9AE4F; color: #172C55; font-weight: 700; margin-top: .5rem; }
+.dado-zona { display: grid; grid-template-columns: auto 1fr; gap: 1.5rem; align-items: center; min-height: 15rem; }
+@media (max-width: 560px) { .dado-zona { grid-template-columns: 1fr; justify-items: center; text-align: center; } }
+.dado { width: clamp(7.5rem, 22vw, 10rem); aspect-ratio: 1; cursor: pointer; background: none; border: 0; padding: 0; color: inherit; }
+.dado svg { width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 14px 18px rgba(0, 0, 0, .45)); }
+.dado.tira svg { animation: tira 1s cubic-bezier(.3, .6, .2, 1); }
+@keyframes tira {
+  0% { transform: rotate(0) scale(1); }
+  20% { transform: rotate(-160deg) scale(.86) translateY(-14px); }
+  55% { transform: rotate(250deg) scale(1.06); }
+  80% { transform: rotate(345deg) scale(.98); }
+  100% { transform: rotate(360deg) scale(1); }
+}
+.augurio { min-height: 12rem; }
+.augurio__vacio { color: #C9BBA0; font-style: italic; }
+.augurio__res { display: grid; grid-template-columns: 7rem 1fr; gap: 1rem; align-items: center; }
+.augurio__res img { width: 7rem; height: 8.5rem; object-fit: contain; filter: drop-shadow(0 12px 14px rgba(0, 0, 0, .5)); }
+.augurio__res h3 { font-size: 1.9rem; color: #F1E6CF; }
+.augurio__res .precio { color: #F0C766; display: block; margin: .2rem 0 .35rem; }
+.augurio__res p { font-size: 1rem; margin: 0; color: #E3D6BC; }
+.augurio__num { font: 500 .95rem/1.2 var(--f-text); color: #C9BBA0; margin-bottom: .35rem; }
+.augurio__res.revela { animation: revela .5s var(--ease); }
+@keyframes revela { from { opacity: 0; transform: translateY(6px) scale(.98); } to { opacity: 1; transform: none; } }
+
+/* ===== Reseñas ===== */
+.resenas { padding: clamp(3.5rem, 8vw, 6rem) 0; }
+.resenas__grid { display: grid; gap: 2.5rem; align-items: center; }
+@media (min-width: 900px) { .resenas__grid { grid-template-columns: auto 1fr; gap: 4.5rem; } }
+.sello { width: clamp(12rem, 34vw, 14rem); aspect-ratio: 1; margin-inline: auto; position: relative; display: grid; place-items: center; text-align: center; color: #F6E3CF; }
+.sello svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.sello strong { position: relative; display: block; font: 800 3.4rem/.9 var(--f-display); }
+.sello span { position: relative; display: block; font-size: .85rem; line-height: 1.2; margin-top: .35rem; }
+.citas { display: grid; gap: 1.5rem; }
+@media (min-width: 700px) { .citas { grid-template-columns: 1fr 1fr; gap: 2.5rem; } }
+.citas blockquote { margin: 0; font-size: 1.2rem; line-height: 1.5; font-style: italic; }
+.citas blockquote p::before { content: "“"; color: var(--rubric); font: 700 2.2rem/0 var(--f-display); vertical-align: -.35em; margin-right: .1em; }
+.citas cite { display: block; font-style: normal; font-size: .95rem; color: var(--ink-soft); margin-top: .4rem; }
+.resenas h2 { font-size: clamp(2.2rem, 5vw, 3.3rem); margin-bottom: 1.4rem; }
+.resenas__acciones { margin-top: 1.75rem; display: flex; flex-wrap: wrap; gap: .75rem; }
+
+/* ===== Visítanos ===== */
+.visita { padding: clamp(3.5rem, 8vw, 6rem) 0; border-top: 1px solid var(--rule); background: var(--bg-2); }
+.visita__grid { display: grid; gap: 2.5rem; }
+@media (min-width: 900px) { .visita__grid { grid-template-columns: 1fr 1.25fr; gap: 4rem; align-items: start; } }
+.visita h2 { font-size: clamp(2.2rem, 5vw, 3.3rem); margin-bottom: 1.2rem; }
+.direccion { font-size: 1.25rem; line-height: 1.4; margin-bottom: 1.4rem; }
+.horario { display: grid; grid-template-columns: auto 1fr; gap: .35rem 1.5rem; margin: 0 0 1.75rem; font-variant-numeric: lining-nums tabular-nums; }
+.horario dt { font-weight: 500; }
+.horario dd { margin: 0; color: var(--ink-soft); }
+.horario .hoy { color: var(--ink); font-weight: 700; }
+.mapa { position: relative; border: 1px solid var(--rule); background: var(--folio); padding: .5rem; }
+.mapa iframe { display: block; width: 100%; aspect-ratio: 4 / 3; border: 0; filter: var(--map-filter); }
+.redes { display: flex; flex-wrap: wrap; gap: .75rem; }
+
+/* ===== Pie ===== */
+.pie { padding: 2.5rem 0 7rem; font-size: .95rem; color: var(--ink-soft); border-top: 1px solid var(--rule); }
+.pie__in { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; }
+@media (min-width: 900px) { .pie { padding-bottom: 2.5rem; } }
+
+/* Barra fija en celular */
+.barra {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 50;
+  display: grid; grid-template-columns: 1fr 1fr; gap: .5rem;
+  padding: .6rem .75rem calc(.6rem + env(safe-area-inset-bottom));
+  background: color-mix(in srgb, var(--bg) 94%, transparent);
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  border-top: 1px solid var(--rule);
+}
+.barra .btn { min-height: 48px; }
+.btn--wa { --b: #1F8A4C; color: #fff; }
+@media (min-width: 900px) { .barra { display: none; } }
+
+/* Transición del cambio de tema (vela que se enciende) */
+::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+::view-transition-new(root) { animation: brote .7s var(--ease); }
+@keyframes brote { from { clip-path: circle(0 at var(--tx, 90%) var(--ty, 4%)); } to { clip-path: circle(150% at var(--tx, 90%) var(--ty, 4%)); } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; animation-delay: 0s !important; transition-duration: .01ms !important; }
+  html { scroll-behavior: auto; }
+}
+</style>
+</head>
+<body>
+
+<div class="aviso" id="aviso" role="note">
+  Propuesta de rediseño preparada por Impulse Studio. No es el sitio oficial de Café Mun.
+  <button type="button" aria-label="Cerrar aviso" onclick="this.parentElement.remove()">×</button>
+</div>
+
+<header class="top">
+  <div class="wrap top__in">
+    <a class="marca" href="#inicio" aria-label="Café Mun, ir al inicio">
+      <img src="img/logo.webp" alt="" width="40" height="47">
+      <span>Café Mun</span>
+    </a>
+    <nav class="nav" aria-label="Secciones">
+      <a href="#carta">Carta</a>
+      <a href="#oraculo">El oráculo</a>
+      <a href="#resenas">Reseñas</a>
+      <a href="#visitanos">Visítanos</a>
+    </nav>
+    <button class="tema" type="button" id="tema" aria-pressed="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+        <path class="llama" d="M12 3.2c1.6 1.9 2.2 3.2 2.2 4.4a2.2 2.2 0 0 1-4.4 0c0-1.2.6-2.5 2.2-4.4z" fill="currentColor" stroke="none"/>
+        <rect x="9" y="10.5" width="6" height="9.5" rx="1"/>
+        <path d="M6.5 20.5h11"/>
+      </svg>
+      <span id="temaTxt">Encender velas</span>
+    </button>
+    <a class="btn" href="https://wa.me/56966317619?text=Hola%20Caf%C3%A9%20Mun%2C%20quiero%20consultar%20por%20una%20mesa" target="_blank" rel="noopener">Escríbenos</a>
+  </div>
+</header>
+
+<main id="inicio">
+
+  <!-- Portada -->
+  <section class="portada">
+    <div class="wrap portada__grid">
+      <div class="portada__cab">
+        <div class="titulo">
+          <svg class="capitular" viewBox="0 0 140 140" aria-hidden="true">
+            <rect x="4" y="4" width="132" height="132" fill="var(--lapis)" />
+            <rect class="marco" x="4" y="4" width="132" height="132" fill="none" stroke="var(--gold-bright)" stroke-width="4"/>
+            <g class="hojas" fill="var(--gold-bright)">
+              <rect x="13" y="13" width="114" height="114" fill="none" stroke="var(--gold-bright)" stroke-width="1" opacity=".55"/>
+              <path d="M13 6l4 7-4 7-4-7zM127 6l4 7-4 7-4-7zM13 120l4 7-4 7-4-7zM127 120l4 7-4 7-4-7z"/>
+              <circle cx="70" cy="13" r="2.2"/><circle cx="70" cy="127" r="2.2"/><circle cx="13" cy="70" r="2.2"/><circle cx="127" cy="70" r="2.2"/>
+            </g>
+            <text class="letra" x="70" y="108" text-anchor="middle" font-size="112" fill="var(--gold-bright)">C</text>
+          </svg>
+          <h1><span class="sr">Café Mun.</span><span aria-hidden="true">afé<br>Mun</span> <small>Cafetería medieval y juegos de mesa en Ñuñoa</small></h1>
+        </div>
+      </div>
+      <div class="mesa" role="img" aria-label="Tres bebidas de la carta: Aliento de Dragón, Beso de Hada y Peste Negra">
+        <svg class="vela" viewBox="0 0 60 140" aria-hidden="true">
+          <defs>
+            <radialGradient id="halo"><stop offset="0" stop-color="#FFD98A" stop-opacity=".9"/><stop offset="1" stop-color="#FFD98A" stop-opacity="0"/></radialGradient>
+            <linearGradient id="cera" x1="0" x2="1"><stop offset="0" stop-color="#E9D9B4"/><stop offset=".6" stop-color="#F7EBCF"/><stop offset="1" stop-color="#CDB78C"/></linearGradient>
+          </defs>
+          <circle cx="30" cy="24" r="26" fill="url(#halo)"/>
+          <g class="fl"><path d="M30 6c6 8 8 13 8 18a8 8 0 0 1-16 0c0-5 2-10 8-18z" fill="#FFB648"/><path d="M30 15c3 4 4 7 4 9.5a4 4 0 0 1-8 0c0-2.5 1-5.5 4-9.5z" fill="#FFF1C2"/></g>
+          <path d="M30 32v6" stroke="#3a2a1a" stroke-width="1.6"/>
+          <path d="M18 38h24v86H18z" fill="url(#cera)"/>
+          <path d="M18 38c4 4 6 10 5 18M42 38c-3 3-4 8-3 12" stroke="#E2CFA6" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <ellipse cx="30" cy="126" rx="26" ry="7" fill="#6B4A2A"/>
+        </svg>
+        <img class="b1" src="img/aliento-dragon.webp" alt="" width="275" height="530">
+        <img class="b2" src="img/beso-hada.webp" alt="" width="283" height="617">
+        <img class="b3" src="img/peste-negra.webp" alt="" width="492" height="592">
+      </div>
+      <div class="portada__cuerpo">
+        <p class="portada__texto">Café de especialidad, pociones con historia y una mesa lista para tu próxima partida. Entra a la posada: el asesor de juegos te ayuda a elegir y la carta hace el resto.</p>
+        <div class="portada__acciones">
+          <a class="btn" href="#carta">Ver la carta</a>
+          <a class="btn btn--ghost" href="https://www.google.com/maps/dir/?api=1&destination=Caf%C3%A9%20Mun%2C%20Leopoldo%20Urrutia%201840%2C%20%C3%91u%C3%B1oa" target="_blank" rel="noopener">Cómo llegar</a>
+        </div>
+        <p class="estado">
+          <span><i class="punto" id="punto"></i><b id="estadoTxt">Martes a domingo, de 11:00 a 21:00</b></span>
+          <span>4,8 en Google, 266 reseñas</span>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- La posada -->
+  <section class="posada" aria-labelledby="posadaT">
+    <div class="wrap posada__grid">
+      <h2 id="posadaT">Una posada para quedarse un rato</h2>
+      <div class="posada__texto">
+        <p>En las posadas de antes se llegaba a comer, a escuchar historias y a jugar a los dados junto al fuego. Café Mun guarda esa costumbre en pleno Ñuñoa: cada plato tiene su leyenda, cada bebida su receta de alquimista y en cada mesa cabe una partida.</p>
+        <ul class="costumbres">
+          <li>
+            <svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M8 14h17v8a8 8 0 0 1-8 8h-1a8 8 0 0 1-8-8z"/><path d="M25 16h2.5a3.5 3.5 0 0 1 0 7H25"/><path d="M13 5c-1.5 2 1.5 3 0 5M18 4c-1.5 2 1.5 3 0 5"/></svg>
+            <div><b>Café de especialidad</b>Espresso, métodos filtrados (Chemex, V60, Aeropress, sifón) y grano que va rotando.</div>
+          </li>
+          <li>
+            <svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h8M15 4v8l-7 13a4 4 0 0 0 3.5 6h13a4 4 0 0 0 3.5-6l-7-13V4"/><path d="M11 21h14"/></svg>
+            <div><b>Pociones del alquimista</b>Bebidas de autor con nombre y leyenda: algunas cambian de color frente a ti.</div>
+          </li>
+          <li>
+            <svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M18 3l13 7.5v15L18 33 5 25.5v-15z"/><path d="M18 3l-6 12h12zM12 15l-7-4.5M24 15l7-4.5M12 15l6 18M24 15l-6 18M12 15H5v10.5M24 15h7v10.5"/></svg>
+            <div><b>Juegos de mesa</b>Pide un juego para tu mesa. Si no sabes cuál, el asesor de juegos te recomienda uno según cuántos son.</div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Carta -->
+  <section class="carta" id="carta" aria-labelledby="cartaT">
+    <div class="wrap">
+      <div class="carta__cab">
+        <h2 id="cartaT">La carta de la posada</h2>
+        <p>La carta completa de Café Mun, con las recetas y leyendas de cada preparación. Precios en pesos chilenos.</p>
+        <div class="leyenda" aria-label="Símbolos de la carta">
+          <span><svg class="ic ic-frio"><use href="#i-frio"/></svg>Se sirve frío</span>
+          <span><svg class="ic ic-cal"><use href="#i-cal"/></svg>Se sirve caliente</span>
+          <span><svg class="ic ic-veg"><use href="#i-veg"/></svg>Vegetariano</span>
+        </div>
+      </div>
+
+      <div class="cintas" role="tablist" aria-label="Partes de la carta">
+        <button class="cinta" role="tab" id="t-bebestibles" aria-controls="hoja" aria-selected="true" data-parte="bebestibles">Bebestibles</button>
+        <button class="cinta" role="tab" id="t-dulces" aria-controls="hoja" aria-selected="false" tabindex="-1" data-parte="dulces">Dulces</button>
+        <button class="cinta" role="tab" id="t-salados" aria-controls="hoja" aria-selected="false" tabindex="-1" data-parte="salados">Salados</button>
+      </div>
+      <nav class="indice" id="indice" aria-label="Secciones de esta parte de la carta"></nav>
+      <div class="folio">
+        <div class="hoja" id="hoja" role="tabpanel" aria-labelledby="t-bebestibles" tabindex="0"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Oráculo -->
+  <section class="oraculo" id="oraculo" aria-labelledby="oraculoT">
+    <div class="wrap oraculo__grid">
+      <div>
+        <h2 id="oraculoT">¿No sabes qué pedir? Que decida el dado</h2>
+        <p>En la posada las dudas se resuelven como en cualquier partida: tirando un dado de veinte caras. Cada número es una preparación de la casa.</p>
+        <button class="btn" type="button" id="tirar">Tirar el dado</button>
+      </div>
+      <div class="dado-zona">
+        <button class="dado" type="button" id="dado" aria-label="Tirar el dado de veinte caras">
+          <svg viewBox="0 0 120 120" aria-hidden="true">
+            <polygon points="60,4 108.5,32 108.5,88 60,116 11.5,88 11.5,32" fill="#D9AE4F"/>
+            <polygon points="60,30 86,75 34,75" fill="#F0C766"/>
+            <g fill="none" stroke="#7A5513" stroke-width="1.8" stroke-linejoin="round">
+              <polygon points="60,4 108.5,32 108.5,88 60,116 11.5,88 11.5,32"/>
+              <polygon points="60,30 86,75 34,75"/>
+              <path d="M60 4L60 30M60 30L108.5 32M60 30L11.5 32M86 75L108.5 32M86 75L108.5 88M86 75L60 116M34 75L60 116M34 75L11.5 88M34 75L11.5 32"/>
+            </g>
+            <text id="cara" x="60" y="66" text-anchor="middle" font-family="Grenze Gotisch, Georgia, serif" font-weight="800" font-size="26" fill="#172C55">20</text>
+          </svg>
+        </button>
+        <div class="augurio" id="augurio" aria-live="polite">
+          <p class="augurio__vacio">Toca el dado para conocer tu destino.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Reseñas -->
+  <section class="resenas" id="resenas" aria-labelledby="resenasT">
+    <div class="wrap resenas__grid">
+      <div class="sello" role="img" aria-label="4,8 de 5 estrellas en Google, 266 reseñas">
+        <svg viewBox="0 0 200 200" aria-hidden="true">
+          <path d="M100 6c12 0 18 9 29 12s21-1 29 7 4 18 8 28 13 15 13 27-9 18-12 29 1 21-7 29-18 4-28 8-15 13-27 13-18-9-29-12-21 1-29-7-4-18-8-28S6 112 6 100s9-18 12-29-1-21 7-29 18-4 28-8S88 6 100 6z" fill="#9E2A1E"/>
+          <circle cx="100" cy="100" r="70" fill="none" stroke="#7A1C13" stroke-width="3"/>
+          <circle cx="100" cy="100" r="62" fill="none" stroke="#C2493A" stroke-width="1" opacity=".7"/>
+        </svg>
+        <div><strong>4,8</strong><span>en Google<br>266 reseñas</span></div>
+      </div>
+      <div>
+        <h2 id="resenasT">Lo que cuentan los viajeros</h2>
+        <div class="citas">
+          <blockquote>
+            <p>El café es de especialidad y de autor. Combinaciones originales que funcionan excelente.</p>
+            <cite>Sebastián H., en Google</cite>
+          </blockquote>
+          <blockquote>
+            <p>Un lugar distinto y muy cómodo para disfrutar en familia o con amigos.</p>
+            <cite>Julio S., en Google</cite>
+          </blockquote>
+        </div>
+        <div class="resenas__acciones">
+          <a class="btn btn--ghost" href="https://g.page/r/CeEMX5kLMS2SEBM/review" target="_blank" rel="noopener">Deja tu reseña en Google</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Visítanos -->
+  <section class="visita" id="visitanos" aria-labelledby="visitaT">
+    <div class="wrap visita__grid">
+      <div>
+        <h2 id="visitaT">Cómo llegar a la posada</h2>
+        <p class="direccion">Leopoldo Urrutia 1840, Ñuñoa<br><span style="color:var(--ink-soft);font-size:1rem">Región Metropolitana</span></p>
+        <dl class="horario" id="horario">
+          <dt data-d="2">Martes</dt><dd data-d="2">11:00 a 21:00</dd>
+          <dt data-d="3">Miércoles</dt><dd data-d="3">11:00 a 21:00</dd>
+          <dt data-d="4">Jueves</dt><dd data-d="4">11:00 a 21:00</dd>
+          <dt data-d="5">Viernes</dt><dd data-d="5">11:00 a 21:00</dd>
+          <dt data-d="6">Sábado</dt><dd data-d="6">11:00 a 21:00</dd>
+          <dt data-d="0">Domingo</dt><dd data-d="0">11:00 a 21:00</dd>
+          <dt data-d="1">Lunes</dt><dd data-d="1">La posada descansa</dd>
+        </dl>
+        <div class="redes">
+          <a class="btn" href="https://www.google.com/maps/dir/?api=1&destination=Caf%C3%A9%20Mun%2C%20Leopoldo%20Urrutia%201840%2C%20%C3%91u%C3%B1oa" target="_blank" rel="noopener">Abrir en Google Maps</a>
+          <a class="btn btn--ghost" href="https://www.instagram.com/cafemun.cl/" target="_blank" rel="noopener">Instagram</a>
+          <a class="btn btn--ghost" href="tel:+56966317619">+56 9 6631 7619</a>
+        </div>
+      </div>
+      <div class="mapa">
+        <iframe title="Mapa de Café Mun en Leopoldo Urrutia 1840, Ñuñoa" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+          src="https://maps.google.com/maps?q=Caf%C3%A9%20Mun%2C%20Leopoldo%20Urrutia%201840%2C%20%C3%91u%C3%B1oa&z=16&output=embed"></iframe>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="pie">
+  <div class="wrap pie__in">
+    <span>Café Mun, cafetería medieval y juegos de mesa. Leopoldo Urrutia 1840, Ñuñoa.</span>
+    <span>Propuesta de diseño por Impulse Studio</span>
+  </div>
+</footer>
+
+<div class="barra">
+  <a class="btn btn--ghost" href="https://www.google.com/maps/dir/?api=1&destination=Caf%C3%A9%20Mun%2C%20Leopoldo%20Urrutia%201840%2C%20%C3%91u%C3%B1oa" target="_blank" rel="noopener">Cómo llegar</a>
+  <a class="btn btn--wa" href="https://wa.me/56966317619?text=Hola%20Caf%C3%A9%20Mun%2C%20quiero%20consultar%20por%20una%20mesa" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.2c0-.1-.2-.2-.4-.3z"/></svg>
+    WhatsApp
+  </a>
+</div>
+
+<!-- Íconos -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-frio" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 2v20M3.3 7l17.4 10M3.3 17l17.4-10"/><path d="M9 3.5L12 6l3-2.5M9 20.5L12 18l3 2.5M4 10.8l3.7-.6L6.3 6.7M20 13.2l-3.7.6 1.4 3.5M4 13.2l3.7.6-1.4 3.5M20 10.8l-3.7-.6 1.4-3.5"/></g></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><path fill="currentColor" d="M12.5 2s1 3.2-1.6 6.2C8.6 10.9 6 12.6 6 16a6 6 0 0 0 12 0c0-2.7-1.6-4.6-2.6-5.6.1 1.7-.6 3-1.7 3.4.6-3.3-.2-7.6-1.2-11.8zM12 21a3 3 0 0 1-3-3c0-1.7 1.4-2.6 2.4-3.9.3 1.3 1.2 1.6 1.8 1.4.2 1.1 1.8 1.5 1.8 2.5a3 3 0 0 1-3 3z"/></symbol>
+  <symbol id="i-veg" viewBox="0 0 24 24"><path fill="currentColor" d="M20.5 3.5C11 3.6 5 7.7 5 14.2c0 1.5.4 2.8 1 3.9L3.5 20.6l1.1 1.1 2.5-2.5c1.1.7 2.4 1 3.8 1 6.6 0 10.3-6.6 9.6-16.7zM9 17.5l-1-1c3-3.3 6-5.7 9.3-7.5-3.3 2.4-5.8 5.3-8.3 8.5z"/></symbol>
+</svg>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CafeOrCoffeeShop",
+  "name": "Café Mun",
+  "description": "Cafetería medieval y juegos de mesa en Ñuñoa",
+  "image": "img/logo.webp",
+  "telephone": "+56 9 6631 7619",
+  "servesCuisine": ["Café de especialidad", "Pastelería", "Sándwiches"],
+  "priceRange": "$$",
+  "address": { "@type": "PostalAddress", "streetAddress": "Leopoldo Urrutia 1840", "addressLocality": "Ñuñoa", "addressRegion": "Región Metropolitana", "postalCode": "7770480", "addressCountry": "CL" },
+  "geo": { "@type": "GeoCoordinates", "latitude": -33.4521242, "longitude": -70.6119676 },
+  "openingHoursSpecification": [{ "@type": "OpeningHoursSpecification", "dayOfWeek": ["Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"], "opens": "11:00", "closes": "21:00" }],
+  "aggregateRating": { "@type": "AggregateRating", "ratingValue": "4.8", "reviewCount": "266" },
+  "sameAs": ["https://www.instagram.com/cafemun.cl/", "https://linktr.ee/Cafemun.cl"]
+}
+</script>
+
+<script>
+if (!/estatico/.test(location.search)) document.documentElement.classList.add('js');
+
+/* ---------- La carta (datos reales de la carta en Canva de Café Mun) ---------- */
+const CARTA = {
+  bebestibles: [
+    { id: 'cafe', t: 'Café de especialidad', nota: 'Pide tu preparación en formato frío por $500 más.', lista: [
+      ['Espresso', 2500], ['Americano', 2800], ['Macchiato', 2900], ['Cappuccino', 3500],
+      ['Latte', 3700], ['Mochaccino', 4000], ['Affogato', 4500] ] },
+    { id: 'filtrado', t: 'Café filtrado', nota: 'Consulta por la variedad de grano disponible.', lista: [
+      ['Chemex, prensa francesa, Aeropress, V60 o sifón', 5000] ] },
+    { id: 'alquimista', t: 'Preparaciones del alquimista', destacado: {
+        n: 'Pociones del alquimista', p: 6500, fotos: ['elixir-metamorfo', 'elixir-vitalis'],
+        relato: 'Como aprendiz del alquimista, eliges una de las dos recetas sagradas y la completas tú mismo, mezclando jugos y esencias en matraces y tubos de ensayo.',
+        opciones: [
+          ['Elixir Metamorfo', 'Su color se transforma ante tus ojos. Sirup de lavanda y romero, sirup de butterfly pea, zumo de limón, agua gasificada y hielo.'],
+          ['Elixir Vitalis', 'Rojo profundo, para sentir el pulso de la vida. Espresso doble, sirup de hibisco, laurel y romero, mermelada de frutillas de la casa, zumo de limón, agua gasificada y hielo.'] ] },
+      platos: [
+        { n: 'Poción Felices por Siempre', p: 6200, f: 'felices-por-siempre', tmp: 'frio', r: 'Extra concentrada, para ti y tu verdadero amor: si uno de los dos la bebe, ambos se benefician.', i: 'Syrup de blue raspberry, limón, jengibre y menta.' },
+        { n: 'Aliento de Dragón', p: 5500, f: 'aliento-dragon', tmp: 'frio', r: 'En las tabernas del reino solo se sirve frío, para que el poder del dragón no despierte antes de tiempo.', i: 'Café, jugo de naranja, granadina y tabasco.' },
+        { n: 'Néctar Druida de la Bruma Esmeralda y la Luna Roja', p: 6000, f: 'nectar-druida', tmp: 'frio', r: 'El druida no quiso escribir nada por aquí.', i: 'Té matcha, leche y mermelada de frutillas de la casa.' },
+        { n: 'Beso de Hada', p: 5300, f: 'beso-hada', tmp: 'cal', r: 'Dicen que un beso de hada despierta la primavera incluso en los inviernos más duros.', i: 'Infusión de hibisco, rosa mosqueta y lavanda, syrup de frutilla y leche.' },
+        { n: 'Espejo de Galadriel', p: 5800, f: 'galadriel', tmp: 'cal', r: 'Como el espejo élfico, revela sus capas una a una.', i: 'Café, leche, coco, menta y leche condensada.' },
+        { n: 'Sol Negro Vikingo', p: 5000, f: 'sol-negro', tmp: 'cal', r: 'El antiguo símbolo germánico del ocaso de los dioses y el Ragnarök.', i: 'Espresso doble, naranja, canela, clavo de olor y panela.' },
+        { n: 'Tesoro de Odín', p: 5300, f: 'tesoro-odin', tmp: 'cal', r: 'El mayor tesoro de Odín no era el oro: era esta leche dorada que da fuerza y claridad.', i: 'Leche vegetal, cúrcuma, canela, jengibre, cardamomo, clavo de olor y pimienta negra.' },
+        { n: 'Peste Negra', p: 5600, f: 'peste-negra', tmp: 'cal', r: 'Oscura y poderosa, se servía en tabernas y castillos para encender el ánimo en los días sombríos.', i: 'Espresso simple, cacao, syrup de vino navegado e infusión de saúco.' },
+        { n: 'Yule Ancestral', p: 5500, f: 'yule', tmp: 'frio', r: 'Inspirada en Yule, la antigua fiesta del solsticio. Suave, especiada y ceremonial.', i: 'Espresso doble, leche, cardamomo y miel.' },
+        { n: 'El Caldero del Leprechaun', p: 5800, f: 'caldero-leprechaun', tmp: 'cal', r: 'Donde termina el arcoíris aguarda un caldero rebosante de oro.', i: 'Chocolate caliente espeso con medallones de chocolate fundido y cacao, marshmallows y cinta ácida arcoíris.' } ] },
+    { id: 'boticario', t: 'El boticario de la bruja', nota: 'Tres pociones de hierbas, $4.000 cada una. Elige la que tu cuerpo, corazón o alma necesite hoy.', platos: [
+        { n: 'Mandrágora', p: 4000, f: 'mandragora', tmp: 'frio', nuevo: 1, r: 'Para enraizar el cuerpo y volver al centro.', i: 'Té negro, miel, jugo de naranja, canela y cardamomo.' },
+        { n: 'Belladona', p: 4000, f: 'belladonna', tmp: 'frio', nuevo: 1, r: 'Para endulzar el corazón en los días que lo necesitan.', i: 'Té blanco, lavanda, butterfly pea, hibisco y frutillas.' },
+        { n: 'Artemisa', p: 4000, f: 'artemisa', tmp: 'frio', nuevo: 1, r: 'Para despertar el alma y despejar la mente.', i: 'Té de jazmín, jengibre, menta, boldo, cedrón, panela y limón.' } ] },
+    { id: 'te', t: 'Té e infusiones', lista: [
+      ['Té o infusión', 2400, 'Variedades Twinings'],
+      ['Té chai', 2500, 'Té negro, canela, cardamomo, clavo de olor, pimienta negra y jengibre. Preparación de la casa.'],
+      ['Infusión del gnomo', 2500, 'Boldo, salvia, limón y jengibre.'],
+      ['Chai latte', 3900], ['Matcha', 5000], ['Matcha latte', 5500] ] },
+    { id: 'frias', t: 'Bebidas frías', platos: [
+        { n: 'Frappuccino', p: 5200, f: 'frappuccino', tmp: 'frio', i: 'Tradicional, mocha o frappé de frutilla. Café, leche, hielo, vainilla y chantilly.' },
+        { n: 'Kombucha Biloba', p: 5500, f: 'kombucha', tmp: 'frio', r: 'Brebaje vivo, fermentado con hierbas, raíces y hongos adaptógenos.', i: 'Momentum (mate, romero, mandarina, cordyceps), Zen (boldo, melena de león, lavanda, melisa) o Elixir (cúrcuma, jengibre, miel, reishi).' } ],
+      lista: [
+        ['Café helado', 5500, 'Café, leche, helado de vainilla y chantilly.'],
+        ['Limonada', 4000, 'Tradicional o con jengibre.'],
+        ['Jugo natural', 4000, 'Naranja, frutilla, arándano, naranja-zanahoria-cúrcuma o manzana-apio-chía.'],
+        ['Agua', 2200, 'Con o sin gas.'],
+        ['Bebida', 2200, 'Coca-Cola, Coca-Cola sin azúcar, Pap, Limón Soda o Kem.'] ] }
+  ],
+  dulces: [
+    { id: 'tortas', t: 'Tortas y pasteles', platos: [
+        { n: 'Pie de limón', p: 3900, f: 'pie-limon', i: 'Crema de limón con suave merengue suizo, sobre base crocante de mantequilla.' },
+        { n: 'Tartaleta de frutos rojos', p: 3900, f: 'tartaleta-frutos-rojos', i: 'Rellena con pastelera y frutos del bosque.' },
+        { n: 'Kuchen de manzana', p: 3500, f: 'kuchen-manzana', i: 'Trozos de manzana y canela sobre base crujiente de mantequilla, con migas dulces.' },
+        { n: 'Cheesecake de frutilla', p: 4500, f: 'cheesecake-frutilla', i: 'Cremoso, con base de galleta y cobertura de frutillas.' },
+        { n: 'Tartaleta Manjarate', p: 3900, f: 'tartaleta-manjarate', i: 'Rellena con manjar y ganache de chocolate, bañada en chocolate crocante y botones de manjar.' } ] },
+    { id: 'galletas', t: 'Galletas y bollería', platos: [
+        { n: 'Reino Fungi', p: 4000, f: 'reino-fungi', i: 'Dos galletas honguito rellenas de arándano y bañadas en chocolate blanco.' },
+        { n: '¡Jengi!', p: 2000, f: 'jengi', i: 'Galleta de jengibre, canela y clavo de olor.' },
+        { n: 'Galleta chips de chocolate', p: 1500, f: 'galleta-chips', i: 'Galleta artesanal con chips de chocolate.' },
+        { n: 'Rollo de canela', p: 3200, f: 'rollo-canela', i: 'Masa hojaldrada con un sutil relleno dulce de canela.' },
+        { n: 'Medialuna', p: 1500, f: 'medialuna', i: 'Medialuna dulce tradicional.' },
+        { n: 'Medialuna chocolate Dubái', p: 2500, f: 'medialuna-dubai', i: 'Bañada en crema de chocolate y pistacho, con frutos secos.' },
+        { n: 'Medialuna manjar', p: 2500, f: 'medialuna-manjar', i: 'Rellena con cremoso manjar.' },
+        { n: 'Medialuna bañada en chocolate', p: 2100, f: 'medialuna-chocolate', i: 'Chocolate negro y frutos secos.' } ] },
+    { id: 'croissant-dulce', t: 'Croissants dulces', platos: [
+        { n: 'Banquete de Shrek', p: 5500, f: 'banquete-shrek', r: 'Indómito y valiente, para el gusto por lo intenso.', i: 'Croissant, Nutella, frutilla, salsa de chocolate y frutos secos.' },
+        { n: 'Fiona', p: 5000, f: 'fiona', r: 'Dulce, fuerte y distinta, como los finales que no se parecen a los cuentos.', i: 'Croissant, mermelada de naranja, queso crema y mix de frutos secos.' },
+        { n: 'Miel del Castillo', p: 5000, f: 'miel-castillo', r: 'Desde las torres más altas, una receta suave y noble.', i: 'Croissant, frutilla, crema chantilly, miel y azúcar flor.' } ] }
+  ],
+  salados: [
+    { id: 'castillo', t: 'Especialidad del castillo', destacado: {
+        n: 'Cajita Medieval Feliz', p: 10400, nuevo: 'Nueva receta', fotos: ['cajita-feliz'],
+        relato: 'En un reino muy muy lejano, donde los ogros y los burros parlantes comen mejor que los príncipes. Porque el verdadero "y vivieron felices por siempre" se logra sin cebolla ni picante.',
+        opciones: [['Incluye', 'Fajita de pollo apanado, lechuga, tomate, cebolla morada, tocino y mayonesa casera, más nachos con salsa de queso y un arma sorpresa.']] } },
+    { id: 'sandwich', t: 'Sándwiches medievales', nota: 'Todos en pan ciabatta.', platos: [
+        { n: 'Mushu Sando', p: 8900, f: 'mushu-sando', nuevo: 1, r: 'Un diminuto dragón guardián que cambió el destino de toda una dinastía.', i: 'Pollo teriyaki, mix de hojas, cebollín, gari (jengibre encurtido) y mayonesa teriyaki.' },
+        { n: 'Casa Targaryen', p: 9500, f: 'casa-targaryen', r: 'Fuego, ambición y dragones dominando el cielo.', i: 'Carne desmechada, queso derretido, tocino y salsa de mostaza y miel.' },
+        { n: 'Ragnar Lothbrok', p: 8900, f: 'ragnar', r: 'Honor vikingo y viajes sin retorno por mares desconocidos.', i: 'Salmón ahumado, queso crema, mix de lechuga, cebolla morada, alcaparras y mostaza.' },
+        { n: 'Festín de Legolas', p: 8900, f: 'legolas', veg: 1, r: 'Así celebran los elfos del Bosque Negro: con lo que entrega la tierra.', i: 'Mix de lechuga, falafel, champiñones y pimentón salteados, tomate asado y pesto.' },
+        { n: 'Botín de Robin Hood', p: 8900, f: 'robin-hood', r: 'Cerdo, cerveza, queso y frutos de los huertos ingleses: una cena para los héroes de Sherwood.', i: 'Pulpa de cerdo a la cerveza, salsa de manzana y tomillo, queso fundido y cebolla morada encurtida.' } ] },
+    { id: 'huerto', t: 'Ofrendas del huerto', platos: [
+        { n: 'Puertos de Catán', p: 8000, f: 'catan', r: 'Donde el comercio florece y una buena decisión inclina toda la partida.', i: 'Salmón ahumado, bolitas de queso crema, mix de lechuga, cebolla morada y alcaparras.' },
+        { n: 'Jardines de Carcassonne', p: 7300, f: 'carcassonne', veg: 1, r: 'Los campos son los que más puntos entregan al final.', i: 'Champiñones salteados, mix de lechugas, pimentón, tomate y pesto.' },
+        { n: 'Relatos de Dixit', p: 7500, f: 'dixit', r: 'Cada carta cuenta una historia distinta según quien la mire.', i: 'Mix de lechugas, tomate, zanahoria, queso crema y pollo.' } ] },
+    { id: 'croissant-taberna', t: 'Croissants de taberna', platos: [
+        { n: 'Espíritu de Mérida', p: 5500, f: 'merida', r: 'Con arco en mano, desafió tradiciones y eligió su propio destino.', i: 'Croissant, tocino y queso derretido.' },
+        { n: 'Amor de Arwen', p: 5200, f: 'arwen', veg: 1, r: 'Elegante y cautivadora, como quien deja la eternidad por amor.', i: 'Croissant, queso crema, albahaca y tomate.' } ] },
+    { id: 'huevos', t: 'Huevos de dragón', nota: 'Pailas acompañadas de pan de masa madre saborizado.', platos: [
+        { n: 'Fosa de Berk', p: 6500, f: 'berk', veg: 1, r: 'En Berk los dragones se entrenan con constancia, empezando por un buen desayuno.', i: '4 huevos revueltos.' },
+        { n: 'Tesoro de Smaug', p: 6800, f: 'smaug', veg: 1, r: 'Bajo la Montaña Solitaria duerme un dragón rodeado de oro.', i: '3 huevos revueltos, tomate y albahaca.' },
+        { n: 'Pabellón Dothraki', p: 7700, f: 'dothraki', r: 'Para los encuentros rudos y sin adornos antes de la batalla.', i: '3 huevos revueltos, champiñones y tocino.' } ] }
+  ]
+};
+
+// Primero lo más característico de la casa: las pociones con foto
+CARTA.bebestibles = ['alquimista', 'boticario', 'cafe', 'filtrado', 'te', 'frias'].map(id => CARTA.bebestibles.find(s => s.id === id));
+
+const $ = s => document.querySelector(s);
+const clp = n => '$' + n.toLocaleString('es-CL');
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const icono = (k, t) => `<svg class="ic ic-${k}" role="img" aria-label="${t}"><title>${t}</title><use href="#i-${k}"/></svg>`;
+const marcas = o => (o.tmp === 'frio' ? icono('frio', 'Se sirve frío') : o.tmp === 'cal' ? icono('cal', 'Se sirve caliente') : '') + (o.veg ? icono('veg', 'Vegetariano') : '');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function htmlSeccion(s) {
+  let h = `<section class="seccion" id="s-${s.id}" aria-labelledby="h-${s.id}"><div class="seccion__cab"><span class="fleuron" aria-hidden="true">❧</span><h3 id="h-${s.id}">${esc(s.t)}</h3></div>`;
+  if (s.nota) h += `<p class="seccion__nota">${esc(s.nota)}</p>`;
+  if (s.destacado) {
+    const d = s.destacado;
+    h += `<article class="destacado"><div class="destacado__fotos ${d.fotos.length === 1 ? 'una' : ''}">${d.fotos.map(f => `<img src="img/${f}.webp" alt="${esc(d.n)}" loading="lazy">`).join('')}</div>
+      <div><h4>${esc(d.n)}</h4>${d.nuevo ? `<span class="nuevo">${esc(d.nuevo)}</span>` : ''}<span class="precio">${clp(d.p)}</span>
+      <p class="relato" style="font-style:italic;color:var(--ink-soft)">${esc(d.relato)}</p>
+      <ul class="opciones">${d.opciones.map(([a, b]) => `<li><b>${esc(a)}</b><br>${esc(b)}</li>`).join('')}</ul></div></article>`;
+  }
+  if (s.platos) {
+    h += `<div class="platos">` + s.platos.map(o => `<article class="plato">
+        <div class="plato__foto"><img src="img/${o.f}.webp" alt="${esc(o.n)}" loading="lazy"></div>
+        <div><h4>${esc(o.n)}</h4><span class="marcas">${marcas(o)}</span>${o.nuevo ? '<span class="nuevo">Nuevo</span>' : ''}
+        <span class="precio">${clp(o.p)}</span>
+        ${o.r ? `<p class="relato">${esc(o.r)}</p>` : ''}<p class="ing">${esc(o.i)}</p></div></article>`).join('') + `</div>`;
+  }
+  if (s.lista) {
+    h += `<ul class="lista" ${s.platos ? 'style="margin-top:1.75rem"' : ''}>` + s.lista.map(([n, p, d]) =>
+      `<li><span class="linea"><span class="n">${esc(n)}</span><span class="guia" aria-hidden="true"></span><span class="precio">${clp(p)}</span></span>${d ? `<span class="d">${esc(d)}</span>` : ''}</li>`).join('') + `</ul>`;
+  }
+  return h + `</section>`;
+}
+
+let parteActual = 'bebestibles';
+function mostrar(parte, animar) {
+  parteActual = parte;
+  const hoja = $('#hoja');
+  hoja.innerHTML = CARTA[parte].map(htmlSeccion).join('');
+  $('#indice').innerHTML = CARTA[parte].map(s => `<a href="#s-${s.id}">${esc(s.t)}</a>`).join('');
+  hoja.setAttribute('aria-labelledby', 't-' + parte);
+  document.querySelectorAll('.cinta').forEach(b => {
+    const on = b.dataset.parte === parte;
+    b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1;
+  });
+  if (animar && !reduce) { hoja.classList.remove('gira'); void hoja.offsetWidth; hoja.classList.add('gira'); }
+}
+document.querySelectorAll('.cinta').forEach((b, i, all) => {
+  b.addEventListener('click', () => {
+    if (b.dataset.parte === parteActual) return;
+    mostrar(b.dataset.parte, true);
+    const top = $('.cintas').getBoundingClientRect().top;
+    if (top < 60) window.scrollTo({ top: window.scrollY + $('#carta .cintas').getBoundingClientRect().top - 66 - 1 + 0, behavior: reduce ? 'auto' : 'smooth' });
+  });
+  b.addEventListener('keydown', e => {
+    const k = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+    if (!k) return;
+    const n = all[(i + k + all.length) % all.length]; n.focus(); n.click();
+  });
+});
+mostrar('bebestibles', false);
+
+/* ---------- Oráculo del d20 ---------- */
+const ORACULO = [];
+['bebestibles', 'dulces', 'salados'].forEach(p => CARTA[p].forEach(s => (s.platos || []).forEach(o => { if (o.r) ORACULO.push(o); })));
+const veinte = ORACULO.sort(() => Math.random() - .5).slice(0, 20);
+let tirando = false;
+function tirar() {
+  if (tirando) return; tirando = true;
+  const dado = $('#dado'), cara = $('#cara'), aug = $('#augurio');
+  const n = 1 + Math.floor(Math.random() * 20);
+  const o = veinte[(n - 1) % veinte.length];
+  const fin = () => {
+    cara.textContent = n;
+    aug.innerHTML = `<div class="augurio__res revela"><img src="img/${o.f}.webp" alt="">
+      <div><p class="augurio__num">Salió el ${n}</p><h3>${esc(o.n)}</h3><span class="precio">${clp(o.p)}</span><p>${esc(o.r)}</p></div></div>`;
+    tirando = false;
+  };
+  if (reduce) return fin();
+  dado.classList.remove('tira'); void dado.offsetWidth; dado.classList.add('tira');
+  let t = 0; const iv = setInterval(() => { cara.textContent = 1 + Math.floor(Math.random() * 20); if (++t > 13) { clearInterval(iv); fin(); } }, 70);
+}
+$('#dado').addEventListener('click', tirar);
+$('#tirar').addEventListener('click', tirar);
+
+/* ---------- Horario: abierto o cerrado ahora (hora de Santiago) ---------- */
+(function () {
+  const ahora = new Date(new Date().toLocaleString('en-US', { timeZone: 'America/Santiago' }));
+  const d = ahora.getDay(), h = ahora.getHours() + ahora.getMinutes() / 60;
+  const abierto = d !== 1 && h >= 11 && h < 21;
+  $('#punto').classList.toggle('cerrado', !abierto);
+  $('#estadoTxt').textContent = abierto ? 'Abierto ahora, hasta las 21:00' : (d === 1 ? 'Hoy lunes la posada descansa' : (h < 11 ? 'Abre hoy a las 11:00' : 'Cerrado, abre mañana a las 11:00'));
+  if (d === 0 && h >= 21) $('#estadoTxt').textContent = 'Cerrado, abre el martes a las 11:00';
+  document.querySelectorAll(`#horario [data-d="${d}"]`).forEach(e => e.classList.add('hoy'));
+})();
+
+/* ---------- Tema: día (pergamino) o vela (noche) ---------- */
+const btnTema = $('#tema');
+function pintarTema() {
+  const vela = document.documentElement.dataset.theme === 'vela';
+  btnTema.setAttribute('aria-pressed', vela);
+  $('#temaTxt').textContent = vela ? 'Apagar velas' : 'Encender velas';
+  $('#metaTheme').content = vela ? '#17110D' : '#F1E6CF';
+}
+pintarTema();
+btnTema.addEventListener('click', e => {
+  const cambia = () => {
+    const nuevo = document.documentElement.dataset.theme === 'vela' ? 'dia' : 'vela';
+    document.documentElement.dataset.theme = nuevo;
+    try { localStorage.setItem('mun-tema', nuevo); } catch (err) {}
+    pintarTema();
+  };
+  if (!document.startViewTransition || reduce) return cambia();
+  const r = btnTema.getBoundingClientRect();
+  document.documentElement.style.setProperty('--tx', (r.left + r.width / 2) + 'px');
+  document.documentElement.style.setProperty('--ty', (r.top + r.height / 2) + 'px');
+  document.startViewTransition(cambia);
+});
+</script>
+</body>
+</html>
